@@ -124,6 +124,39 @@ body {
   color: #fff;
 }
 
+.access-form p {
+  margin: 0 0 8px;
+}
+
+.access-row {
+  display: flex;
+  gap: 6px;
+}
+
+.access-row input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.access-row button {
+  font: inherit;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.access-row button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .stop {
   position: absolute;
   left: 50%;

@@ -47,6 +47,6 @@ export default defineConfig(({ mode }) => ({
   plugins: [react(), mode === 'mock' && mockChatApi()],
   server: {
     // W dev front (5173) i API (8000) to osobne procesy; proxy daje ten sam origin co na produkcji.
-    proxy: mode === 'mock' ? undefined : { '/api': 'http://localhost:8000' },
+    proxy: mode === 'mock' ? undefined : { '/api': 'http://localhost:8000', '/access': 'http://localhost:8000' },
   },
 }))

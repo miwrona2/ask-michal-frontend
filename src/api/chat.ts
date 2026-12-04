@@ -6,6 +6,8 @@
 //     { "type": "done" }                   – koniec odpowiedzi
 //     { "type": "error", "message": "..." } – błąd po stronie serwera
 //   Błędy przed streamem (np. 429 rate limit) jako zwykły JSON: { "detail": "..." }
+//   401 = brak kodu dostępu; GET /access?code=<kod> ustawia ciasteczko i wraca na /
+//   (zły kod → przekierowanie na /?access=invalid).
 
 export type Role = 'user' | 'assistant'
 
@@ -21,6 +23,9 @@ type StreamEvent =
 
 export class ChatError extends Error {}
 
+/** 401 – brak ważnego kodu dostępu (ciasteczka z linku /access?code=…). */
+export class AccessError extends ChatError {}
+
 export async function streamChat(
   messages: ChatMessage[],
   onDelta: (text: string) => void,
@@ -33,6 +38,7 @@ export async function streamChat(
     signal,
   })
 
+  if (res.status === 401) throw new AccessError('Brak dostępu.')
   if (!res.ok || !res.body) {
     throw new ChatError(await errorMessage(res))
   }
