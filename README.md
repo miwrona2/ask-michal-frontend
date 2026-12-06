@@ -1,6 +1,6 @@
 # AskMichał – frontend
 
-React + Vite + TypeScript, komponenty czatu z `@chatscope/chat-ui-kit-react`, markdown przez `react-markdown`.
+React + Vite + TypeScript, własny UI czatu (zwykły CSS, wygląd wzorowany na demo mem0 / assistant-ui), markdown przez `react-markdown`.
 W produkcji `npm run build` tworzy `dist/`, który serwuje FastAPI (`StaticFiles`) – bez Node w runtime.
 
 ## Skrypty
