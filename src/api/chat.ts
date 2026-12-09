@@ -76,12 +76,13 @@ export async function streamChat(
 }
 
 async function errorMessage(res: Response): Promise<string> {
-  if (res.status === 429) return 'Za dużo pytań naraz. Spróbuj ponownie za chwilę.'
   try {
+    // Serwer zwraca w `detail` konkretny powód (np. limit minutowy, dzienny lub globalny).
     const body = (await res.json()) as { detail?: unknown }
     if (typeof body.detail === 'string') return body.detail
   } catch {
     // odpowiedź nie była JSON-em
   }
+  if (res.status === 429) return 'Za dużo pytań naraz. Spróbuj ponownie za chwilę.'
   return `Serwer zwrócił błąd (${res.status}). Spróbuj ponownie.`
 }
